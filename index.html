@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>sajjdan.ai — AI Video, Dog Animation & Image Studio</title>
+<title>sajjdan.ai — Real Working AI Video & Image Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#050811;color:#fff;min-height:100vh}
@@ -24,8 +24,6 @@ input,textarea,select{width:100%;padding:12px 14px;margin-bottom:12px;background
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;object-fit:contain}
 .dl{display:none;margin-top:14px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer}
-
-/* Login Popup Modal */
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:999;padding:20px}
 .mbox{background:#0e1322;border:1px solid #263052;border-radius:20px;padding:28px;max-width:380px;width:100%;text-align:center}
 @media(max-width:850px){.wrap{grid-template-columns:1fr}}
@@ -65,10 +63,10 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
 
     <div id="presets">
       <div class="grid">
-        <button type="button" class="pbtn" onclick="fill('Cute golden retriever puppy wearing sunglasses driving a red sports car in Miami sunset, 8k cinematic')">🐶 Dog Sports Car</button>
-        <button type="button" class="pbtn" onclick="fill('Fluffy puppy wearing red superhero cape flying over futuristic neon city at night, 8k')">🦸 Superhero Dog</button>
-        <button type="button" class="pbtn" onclick="fill('Futuristic golden city floating above clouds at sunset with flying ships, 8k')">🚀 Sky City</button>
-        <button type="button" class="pbtn" onclick="fill('Cute puppy chef cooking pancakes in a cozy kitchen, 3d Pixar animation')">👨‍🍳 Puppy Chef</button>
+        <button type="button" class="pbtn" onclick="fill('Cute golden retriever puppy wearing sunglasses driving a red sports car, 8k')">🐶 Dog Sports Car</button>
+        <button type="button" class="pbtn" onclick="fill('Fluffy puppy wearing red superhero cape flying over futuristic city, 8k')">🦸 Superhero Dog</button>
+        <button type="button" class="pbtn" onclick="fill('Futuristic golden city floating above clouds at sunset, 8k')">🚀 Sky City</button>
+        <button type="button" class="pbtn" onclick="fill('Cute puppy chef cooking pancakes in a cozy kitchen, 3d Pixar')">👨‍🍳 Puppy Chef</button>
       </div>
     </div>
 
@@ -104,13 +102,8 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
 
     <div id="promptBox" class="notranslate">
       <textarea id="prompt" rows="3" placeholder="Write anything in English (e.g. Cute puppy playing in snow, 8k)..."></textarea>
-      <select id="styleSel">
-        <option value="8k photorealistic cinematic">🎬 Ultra Realistic 8K</option>
-        <option value="3d pixar disney animation style">🧸 3D Pixar Animation</option>
-        <option value="japanese anime masterpiece">🎌 Japanese Anime</option>
-      </select>
       <input type="text" id="cap" placeholder="Optional Video Title / Caption...">
-      <button type="button" class="btn" onclick="generate()">✨ Generate Real Output Now</button>
+      <button type="button" class="btn" onclick="generateReal()">✨ Generate Real Output Now</button>
     </div>
   </div>
 
@@ -119,8 +112,8 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
       <h3>sajjdan.ai Live Studio</h3>
       <p style="color:#94a3b8;font-size:13.5px;margin-top:6px">Select a template or write a prompt to generate real AI video or image.</p>
     </div>
-    <p id="loader" style="display:none;color:#38bdf8;font-weight:700">⏳ sajjdan.ai Creating Real AI Output...</p>
-    <img id="outImg" crossorigin="anonymous">
+    <p id="loader" style="display:none;color:#38bdf8;font-weight:700">⏳ Generating Real AI Output (0% - 100%)...</p>
+    <img id="outImg">
     <video id="outVid" controls loop playsinline></video>
     <button type="button" class="dl" id="dlBtn" onclick="downloadFile()">⬇️ Download Real HD File</button>
     <canvas id="cvs" width="1280" height="720" style="display:none"></canvas>
@@ -131,7 +124,7 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({
     pageLanguage:'en',
-    includedLanguages:'en,ur,hi,ar,es,fr,de,zh-CN,ru,pt,ja,ko,tr,it,nl,pl,sv,id,ms,th,vi,bn,pa,ta,te,mr,gu,fa,he,el,cs,da,fi,no,ro,hu,uk,bg,sr,hr,sk,sl,et,lv,lt',
+    includedLanguages:'en,ur,hi,ar,es,fr,de,zh-CN,ru,pt,ja,ko,tr,it,nl,pl,sv,id,ms,th,vi,bn,pa,ta,te,mr,gu,fa,he,el,cs,da,fi,no,ro,hu,uk,bg,sr,hr,sk',
     layout:google.translate.TranslateElement.InlineLayout.SIMPLE
   },'google_translate_element');
 }
@@ -165,3 +158,16 @@ function fill(txt){document.getElementById('prompt').value=txt;}
 function loadEditVid(e){
   if(!e.target.files||!e.target.files)return;
   document.getElementById('welcome').style.display='none';
+  document.getElementById('outImg').style.display='none';
+  showVid(URL.createObjectURL(e.target.files),'sajjdan_edited.mp4');
+  applyFilter();
+}
+
+function applyFilter(){
+  let v=document.getElementById('outVid');
+  v.style.filter=document.getElementById('vFilter').value;
+  v.playbackRate=parseFloat(document.getElementById('vSpeed').value);
+}
+
+async function startCam(){
+  try{
