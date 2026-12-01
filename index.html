@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>sajjdan.ai — Real Working AI Video & Image Studio</title>
+<title>sajjdan.ai — Real AI Video, Dog Animation & Image Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#050811;color:#fff;min-height:100vh}
@@ -12,18 +12,26 @@ body{background:#050811;color:#fff;min-height:100vh}
 
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#0e1322;border-bottom:1px solid #263052;flex-wrap:wrap;gap:10px}
 .logo{font-size:24px;font-weight:900;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.wrap{max-width:1040px;width:100%;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+.wrap{max-width:1050px;width:100%;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
 .card{background:#0e1322;border:1px solid #263052;border-radius:20px;padding:22px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tab{padding:8px 12px;border-radius:9px;border:1px solid #263052;background:#161d33;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer}
+.tab{padding:9px 13px;border-radius:9px;border:1px solid #263052;background:#161d33;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer}
 .tab.active{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .pbtn{background:#161d33;border:1px solid #2a3558;color:#e2e8f0;padding:10px;border-radius:10px;font-size:12px;text-align:left;cursor:pointer}
 .pbtn:hover{border-color:#38bdf8}
 input,textarea,select{width:100%;padding:12px 14px;margin-bottom:12px;background:#050811;border:1px solid #263052;border-radius:10px;color:#fff;font-size:14px;outline:none}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;object-fit:contain}
-.dl{display:none;margin-top:14px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer}
+video,img#outImg{width:100%;max-height:370px;border-radius:12px;display:none;object-fit:contain}
+.dl{display:none;margin-top:14px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer;font-size:14px}
+
+/* Animated AI Video Stage */
+#aiMotionStage{display:none;position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid #334155;background:#000}
+#aiMotionImg{width:100%;display:block;animation:kenBurns 6s ease-in-out infinite alternate}
+#aiMotionCaption{position:absolute;bottom:14px;left:0;right:0;background:rgba(0,0,0,0.65);color:#fff;padding:8px 14px;font-weight:700;font-size:16px;text-align:center}
+#aiMotionBadge{position:absolute;top:10px;right:12px;background:rgba(0,0,0,0.6);color:#38bdf8;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+@keyframes kenBurns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.18) translate(-2%,-2%)}}
+
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:999;padding:20px}
 .mbox{background:#0e1322;border:1px solid #263052;border-radius:20px;padding:28px;max-width:380px;width:100%;text-align:center}
 @media(max-width:850px){.wrap{grid-template-columns:1fr}}
@@ -63,27 +71,30 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
 
     <div id="presets">
       <div class="grid">
-        <button type="button" class="pbtn" onclick="fill('Cute golden retriever puppy wearing sunglasses driving a red sports car, 8k')">🐶 Dog Sports Car</button>
-        <button type="button" class="pbtn" onclick="fill('Fluffy puppy wearing red superhero cape flying over futuristic city, 8k')">🦸 Superhero Dog</button>
-        <button type="button" class="pbtn" onclick="fill('Futuristic golden city floating above clouds at sunset, 8k')">🚀 Sky City</button>
-        <button type="button" class="pbtn" onclick="fill('Cute puppy chef cooking pancakes in a cozy kitchen, 3d Pixar')">👨‍🍳 Puppy Chef</button>
+        <button type="button" class="pbtn" onclick="fill('Cute golden retriever puppy wearing sunglasses driving a red sports car in Miami sunset, 8k')">🐶 Dog Sports Car</button>
+        <button type="button" class="pbtn" onclick="fill('Fluffy puppy wearing red superhero cape flying over futuristic neon city, 8k')">🦸 Superhero Dog</button>
+        <button type="button" class="pbtn" onclick="fill('Futuristic golden city floating above clouds at sunset with flying ships, 8k')">🚀 Sky City</button>
+        <button type="button" class="pbtn" onclick="fill('Cute puppy chef cooking pancakes in a cozy kitchen, 3d Pixar animation')">👨‍🍳 Puppy Chef</button>
       </div>
     </div>
 
     <div id="uploadBox" style="display:none">
-      <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:6px">Select Photo to Animate:</label>
+      <label style="font-size:13px;color:#38bdf8;display:block;margin-bottom:6px;font-weight:600">1. Apni Photo Select Karein:</label>
       <input type="file" id="imgFile" accept="image/*">
     </div>
 
     <div id="editBox" style="display:none">
-      <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:6px">Upload Video to Edit & Add Filters:</label>
+      <label style="font-size:13px;color:#38bdf8;display:block;margin-bottom:6px;font-weight:600">1. Apni Video Upload Karein:</label>
       <input type="file" id="vidFile" accept="video/*" onchange="loadEditVid(event)">
+      <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px">2. Color Filter Lagayein:</label>
       <select id="vFilter" onchange="applyFilter()">
         <option value="none">Original Colors</option>
         <option value="contrast(1.3) saturate(1.8) hue-rotate(290deg)">Cyberpunk Neon</option>
         <option value="grayscale(100%) contrast(1.4)">Black & White Noir</option>
         <option value="sepia(80%) contrast(1.2)">Vintage Golden</option>
+        <option value="brightness(1.25) saturate(1.5)">4K HDR Boost</option>
       </select>
+      <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px">3. Video Speed:</label>
       <select id="vSpeed" onchange="applyFilter()">
         <option value="1">1.0x Normal Speed</option>
         <option value="0.5">0.5x Slow Motion</option>
@@ -101,19 +112,26 @@ video,img#outImg{width:100%;max-height:360px;border-radius:12px;display:none;obj
     </div>
 
     <div id="promptBox" class="notranslate">
-      <textarea id="prompt" rows="3" placeholder="Write anything in English (e.g. Cute puppy playing in snow, 8k)..."></textarea>
+      <textarea id="prompt" rows="3" placeholder="Write anything in English (e.g. Cute golden retriever puppy playing in snow, 8k)..."></textarea>
       <input type="text" id="cap" placeholder="Optional Video Title / Caption...">
       <button type="button" class="btn" onclick="generateReal()">✨ Generate Real Output Now</button>
     </div>
   </div>
 
-  <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px;text-align:center">
+  <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:390px;text-align:center">
     <div id="welcome">
       <h3>sajjdan.ai Live Studio</h3>
       <p style="color:#94a3b8;font-size:13.5px;margin-top:6px">Select a template or write a prompt to generate real AI video or image.</p>
     </div>
-    <p id="loader" style="display:none;color:#38bdf8;font-weight:700">⏳ Generating Real AI Output (0% - 100%)...</p>
-    <img id="outImg">
+    <p id="loader" style="display:none;color:#38bdf8;font-weight:700">⏳ Generating Real AI Output...</p>
+
+    <div id="aiMotionStage">
+      <span id="aiMotionBadge">🎬 sajjdan.ai HD Video</span>
+      <img id="aiMotionImg" alt="AI Video Scene">
+      <div id="aiMotionCaption"></div>
+    </div>
+
+    <img id="outImg" alt="AI Generated Image">
     <video id="outVid" controls loop playsinline></video>
     <button type="button" class="dl" id="dlBtn" onclick="downloadFile()">⬇️ Download Real HD File</button>
     <canvas id="cvs" width="1280" height="720" style="display:none"></canvas>
@@ -132,42 +150,10 @@ function googleTranslateElementInit(){
 <script src="https://google.com"></script>
 
 <script>
-let mode='dog',dlUrl='',dlName='sajjdan_ai.webm',camStream,recorder,chunks=[],isRec=false;
+let mode='dog',dlUrl='',dlName='sajjdan_ai_video.webm',camStream,recorder,chunks=[],isRec=false;
 
 function openModal(){document.getElementById('modal').style.display='flex';}
 function closeModal(){document.getElementById('modal').style.display='none';}
 function saveUser(){
   let n=document.getElementById('uname').value.trim();
   let e=document.getElementById('uemail').value.trim();
-  let u=n||(e?e.split('@'):'Creator');
-  document.getElementById('userBtn').innerText='👤 '+u;
-  closeModal();
-}
-
-function setMode(m,b){
-  mode=m;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  document.getElementById('presets').style.display=(m==='dog'||m==='t2v')?'block':'none';
-  document.getElementById('uploadBox').style.display=(m==='i2v')?'block':'none';
-  document.getElementById('editBox').style.display=(m==='edit')?'block':'none';
-  document.getElementById('camBox').style.display=(m==='rec')?'block':'none';
-  document.getElementById('promptBox').style.display=(m==='rec'||m==='edit')?'none':'block';
-}
-
-function fill(txt){document.getElementById('prompt').value=txt;}
-
-function loadEditVid(e){
-  if(!e.target.files||!e.target.files)return;
-  document.getElementById('welcome').style.display='none';
-  document.getElementById('outImg').style.display='none';
-  showVid(URL.createObjectURL(e.target.files),'sajjdan_edited.mp4');
-  applyFilter();
-}
-
-function applyFilter(){
-  let v=document.getElementById('outVid');
-  v.style.filter=document.getElementById('vFilter').value;
-  v.playbackRate=parseFloat(document.getElementById('vSpeed').value);
-}
-
-async function startCam(){
-  try{
