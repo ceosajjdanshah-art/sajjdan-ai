@@ -1,176 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sajjdan.ai — Professional AI Video, Dog Animation & Image Studio</title>
-    <style>
-        :root {
-            --bg-main: #060913;
-            --bg-panel: #0f1424;
-            --bg-card: #171e36;
-            --border: #263052;
-            --primary: #3b82f6;
-            --accent: #8b5cf6;
-            --pink: #ec4899;
-            --success: #10b981;
-            --danger: #ef4444;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text); min-height: 100vh; }
-
-        /* Clean Google Translate */
-        .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; }
-        body { top: 0px !important; }
-        #google_translate_element select {
-            background: var(--bg-card); color: white; border: 1px solid var(--border);
-            padding: 6px 10px; border-radius: 8px; font-size: 12px; outline: none; cursor: pointer;
-        }
-
-        /* ================= AUTH SCREEN ================= */
-        #auth-screen {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            padding: 20px; background: radial-gradient(circle at top, #1e1b4b 0%, #060913 70%);
-        }
-        .auth-box {
-            width: 100%; max-width: 420px; background: var(--bg-panel);
-            border: 1px solid var(--border); border-radius: 22px; padding: 32px 26px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.85); text-align: center;
-        }
-        .logo-row { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .logo-icon {
-            width: 38px; height: 38px; border-radius: 10px;
-            background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899);
-            display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: white;
-        }
-        .logo-text {
-            font-size: 26px; font-weight: 800;
-            background: linear-gradient(to right, #fff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .free-tag {
-            display: inline-block; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success);
-            color: #6ee7b7; font-size: 12px; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; font-weight: 600;
-        }
-        .form-group { text-align: left; margin-bottom: 13px; }
-        .form-group label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
-        .form-group input {
-            width: 100%; padding: 12px 14px; background: var(--bg-main);
-            border: 1px solid var(--border); border-radius: 10px; color: white; font-size: 14px; outline: none;
-        }
-        .btn-primary {
-            width: 100%; padding: 14px; border: none; border-radius: 12px;
-            background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
-            color: white; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px;
-        }
-        .btn-secondary {
-            width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px;
-            background: var(--bg-card); color: white; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px;
-        }
-
-        /* ================= MAIN STUDIO ================= */
-        #studio-app { display: none; min-height: 100vh; flex-direction: column; }
-        header {
-            min-height: 64px; background: var(--bg-panel); border-bottom: 1px solid var(--border);
-            display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; flex-wrap: wrap; gap: 10px;
-        }
-        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .badge { background: var(--bg-card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 12px; }
-        .btn-logout { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-
-        .container { max-width: 1050px; width: 100%; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
-        .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
-
-        .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-        .tab {
-            padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
-            background: var(--bg-card); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
-        }
-        .tab.active { background: linear-gradient(90deg, #2563eb, #7c3aed); color: white; border: none; }
-
-        textarea, select, input[type="text"], input[type="file"] {
-            width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border);
-            border-radius: 10px; color: white; font-size: 14px; outline: none; margin-bottom: 12px;
-        }
-        .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-        .preset-btn {
-            background: var(--bg-card); border: 1px solid var(--border); color: #e2e8f0;
-            padding: 10px; border-radius: 10px; font-size: 12px; text-align: left; cursor: pointer;
-        }
-        .preset-btn:hover { border-color: #38bdf8; }
-
-        video#cam-feed { width: 100%; border-radius: 12px; background: #000; max-height: 240px; margin-bottom: 10px; }
-        .cam-btns { display: flex; gap: 8px; margin-bottom: 12px; }
-        .cam-btns button { flex: 1; padding: 10px; border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; }
-
-        /* Output Theater */
-        .theater { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 380px; text-align: center; }
-        video#out-vid, img#out-img { width: 100%; max-height: 360px; border-radius: 12px; display: none; object-fit: contain; }
-        .loader { display: none; color: #38bdf8; font-weight: 600; margin: 20px 0; }
-        .btn-dl {
-            display: none; margin-top: 14px; padding: 12px 24px; background: var(--success);
-            color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; width: 100%;
-        }
-
-        @media(max-width: 850px) { .container { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sajjdan.ai — AI Video & Image Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#060913;color:#fff;min-height:100vh}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#1e1b4b,#060913)}
+.box{width:100%;max-width:410px;background:#0f1424;border:1px solid #263052;border-radius:20px;padding:30px;text-align:center}
+.logo{font-size:28px;font-weight:900;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.tag{display:inline-block;background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid #10b981;padding:4px 12px;border-radius:20px;font-size:12px;margin-bottom:16px}
+input,textarea,select{width:100%;padding:12px;margin-bottom:12px;background:#060913;border:1px solid #263052;border-radius:10px;color:#fff;font-size:14px;outline:none}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn2{width:100%;padding:11px;margin-top:10px;background:#171e36;border:1px solid #263052;border-radius:10px;color:#fff;font-weight:600;cursor:pointer}
+#studio{display:none;flex-direction:column;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f1424;border-bottom:1px solid #263052;flex-wrap:wrap;gap:10px}
+.wrap{max-width:980px;width:100%;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.card{background:#0f1424;border:1px solid #263052;border-radius:18px;padding:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 12px;border-radius:8px;border:1px solid #263052;background:#171e36;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pbtn{background:#171e36;border:1px solid #263052;color:#e2e8f0;padding:9px;border-radius:8px;font-size:12px;text-align:left;cursor:pointer}
+video,img#outImg{width:100%;max-height:350px;border-radius:12px;display:none;object-fit:contain}
+.dl{display:none;margin-top:12px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
-<div id="auth-screen">
-    <div class="auth-box">
-        <div class="logo-row">
-            <div class="logo-icon">S</div>
-            <div class="logo-text">sajjdan.ai</div>
-        </div>
-        <div><span class="free-tag">✨ 100% Free Forever — Unlimited AI Studio</span></div>
-
-        <form onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" id="uname" placeholder="Enter your full name" required>
-            </div>
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="uemail" placeholder="name@example.com" required>
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="upass" placeholder="••••••••" required>
-            </div>
-            <button type="submit" class="btn-primary">🚀 Free Sign Up & Open Studio</button>
-        </form>
-        <button class="btn-secondary" onclick="instantLogin()">🌐 Instant Free Access (1-Click)</button>
-    </div>
+<div id="auth">
+  <div class="box">
+    <div class="logo">sajjdan.ai</div>
+    <div class="tag">✨ 100% Free Unlimited AI Studio</div>
+    <input type="text" id="uname" placeholder="Enter Your Full Name">
+    <input type="email" id="uemail" placeholder="Enter Your Email">
+    <input type="password" id="upass" placeholder="Create Password">
+    <button type="button" class="btn" onclick="loginUser()">🚀 Sign Up & Open Studio</button>
+    <button type="button" class="btn2" onclick="quickLogin()">🌐 1-Click Free Access</button>
+  </div>
 </div>
 
-    <header>
-        <div class="logo-row" style="margin:0;">
-            <div class="logo-icon" style="width:32px; height:32px; font-size:16px;">S</div>
-            <div class="logo-text" style="font-size:20px;">sajjdan.ai</div>
-        </div>
-        <div class="header-right">
-            <div id="google_translate_element" title="41 Languages"></div>
-            <div class="badge">👤 <span id="user-display">Creator</span></div>
-            <button class="btn-logout" onclick="logout()">Logout</button>
-        </div>
-    </header>
+<div id="studio">
+  <header>
+    <div class="logo" style="font-size:22px;margin:0">sajjdan.ai</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <select id="lang" onchange="setLang(this.value)" style="width:auto;margin:0;padding:6px 10px;font-size:12px">
+        <option value="en">🌐 English</option>
+        <option value="ur">🇵🇰 اردو</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+      <span id="ubadge" style="background:#171e36;padding:6px 12px;border-radius:15px;font-size:12px">👤 User</span>
+      <button type="button" onclick="logout()" style="background:#ef4444;border:none;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer">Logout</button>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="card">
-            <div class="tabs">
-                <button class="tab active" onclick="switchMode('dog', this)">🐶 AI Dog Video</button>
-                <button class="tab" onclick="switchMode('t2v', this)">🎬 Text to Video</button>
-                <button class="tab" onclick="switchMode('i2v', this)">🖼️ Image to Video</button>
-                <button class="tab" onclick="switchMode('t2i', this)">🎨 AI Image</button>
-                <button class="tab" onclick="switchMode('rec', this)">🎥 Live Record</button>
-            </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="setMode('dog',this)">🐶 AI Dog Video</button>
+        <button type="button" class="tab" onclick="setMode('t2v',this)">🎬 Text to Video</button>
+        <button type="button" class="tab" onclick="setMode('i2v',this)">🖼️ Image to Video</button>
+        <button type="button" class="tab" onclick="setMode('t2i',this)">🎨 AI Image</button>
+        <button type="button" class="tab" onclick="setMode('rec',this)">🎥 Live Record</button>
+      </div>
 
-            <div id="presets-box">
-                <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">🔥 Quick AI Templates (Click to Use):</p>
-                <div class="presets">
-                    <button class="preset-btn" onclick="setPrompt('Cute golden retriever puppy wearing sunglasses driving a red sports car in Miami sunset, 8k cinematic')">🐶 Dog Driving Sports Car</button>
-                    <button class="preset-btn" onclick="setPrompt('Fluffy puppy wearing a red superhero cape flying over futuristic neon city at night, 8k')">🦸 Superhero Puppy Flying</button>
-                    <button class="preset-btn" onclick="setPrompt('Futuristic golden city floating above clouds at sunset with flying neon ships, 8k')">🚀 Futuristic Sky City</button>
-                    <button class="preset-btn" onclick="setPrompt('Cute puppy chef wearing white hat cooking pancakes in a cozy kitchen, 3d Pixar animation')">👨‍🍳 Puppy Chef Cooking</button>
+      <div id="presets">
+        <div class="grid">
+          <button type="button" class="pbtn" onclick="fill('Cute golden retriever puppy wearing sunglasses driving a red sports car, 8k cinematic')">🐶 Dog Sports Car</button>
+          <button type="button" class="pbtn" onclick="fill('Fluffy puppy wearing red superhero cape flying over futuristic neon city at night, 8k')">🦸 Superhero Dog</button>
+          <button type="button" class="pbtn" onclick="fill('Futuristic golden city floating above clouds at sunset with flying ships, 8k')">🚀 Sky City</button>
+          <button type="button" class="pbtn" onclick="fill('Cute puppy chef cooking pancakes in a cozy kitchen, 3d Pixar animation')">👨‍🍳 Puppy Chef</button>
+        </div>
+      </div>
+
+      <div id="uploadBox" style="display:none">
+        <input type="file" id="imgFile" accept="image/*">
+      </div>
+
+      <div id="camBox" style="display:none">
+        <video id="cam" autoplay muted playsinline style="display:block;background:#000;max-height:220px;margin-bottom:10px"></video>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button type="button" class="btn" style="background:#2563eb" onclick="startCam()">📷 Start Cam</button>
+          <button type="button" class="btn" id="recBtn" style="background:#ef4444" onclick="toggleRec()" disabled>🔴 Record</button>
+        </div>
+      </div>
+
+      <div id="promptBox">
+        <textarea id="prompt" rows="3" placeholder="Write prompt in English (e.g. Cute puppy playing in snow, 8k)..."></textarea>
+        <input type="text" id="cap" placeholder="Optional Video Title Text...">
+        <button type="button" class="btn" id="genBtn" onclick="generate()">✨ Generate Real Output</button>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;text-align:center">
+      <div id="welcome">
+        <h3 id="ptitle">sajjdan.ai Live Studio</h3>
+        <p id="psub" style="color:#94a3b8;font-size:13px;margin-top:6px">Select a template or write a prompt to generate real AI video or image.</p>
+      </div>
+      <p id="loader" style="display:none;color:#38bdf8;font-weight:700">⏳ Creating Real AI Output...</p>
+      <img id="outImg" crossorigin="anonymous">
+      <video id="outVid" controls loop playsinline></video>
+      <button type="button" class="dl" id="dlBtn" onclick="downloadFile()">⬇️ Download HD File</button>
+      <canvas id="cvs" width="1280" height="720" style="display:none"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+let mode='dog',dlUrl='',dlName='sajjdan_ai.webm',camStream,recorder,chunks=[],isRec=false;
+window.onload=()=>{let u=localStorage.getItem('sajjdan_user');if(u)openApp(u);};
+
+function loginUser(){
+  let n=document.getElementById('uname').value.trim();
+  let e=document.getElementById('uemail').value.trim();
+  if(!n&&!e){alert('Enter Name or Email');return;}
+  let user=n||e.split('@')[0];
+  localStorage.setItem('sajjdan_user',user);
+  openApp(user);
+}
+function quickLogin(){localStorage.setItem('sajjdan_user','Sajjdan Creator');openApp('Sajjdan Creator');}
+function openApp(u){
+  document.getElementById('auth').style.display='none';
+  document.getElementById('studio').style.display='flex';
+  document.getElementById('ubadge').innerText='👤 '+u;
+}
+function logout(){localStorage.removeItem('sajjdan_user');location.reload();}
+
+function setLang(l){
+  const t={
+    en:{g:'✨ Generate Real Output',t:'sajjdan.ai Live Studio',s:'Write a prompt to generate real AI video or image.'},
+    ur:{g:'✨ ابھی اصلی ویڈیو / تصویر بنائیں',t:'sajjdan.ai لائیو اسٹوڈیو',s:'اصلی AI ویڈیو یا تصویر بنانے کے لیے اپنا خیال لکھیں۔'},
+    hi:{g:'✨ अभी असली वीडियो / इमेज बनाएं',t:'sajjdan.ai लाइव स्टूडियो',s:'असली AI वीडियो या इमेज बनाने के लिए प्रॉम्प्ट लिखें।'},
+    ar:{g:'✨ إنشاء فيديو / صورة حقيقية',t:'استوديو sajjdan.ai المباشر',s:'اكتب وصفًا لإنشاء فيديو أو صورة حقيقية بالذكاء الاصطناعي.'},
+    es:{g:'✨ Generar Video / Imagen Real',t:'Estudio en Vivo sajjdan.ai',s:'Escribe una idea para generar videos o imágenes reales.'}
+  }[l];
+  document.getElementById('genBtn').innerText=t.g;
+  document.getElementById('ptitle').innerText=t.t;
+  document.getElementById('psub').innerText=t.s;
+}
+
+function setMode(m,b){
+  mode=m;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.getElementById('presets').style.display=(m==='dog'||m==='t2v')?'block':'none';
+  document.getElementById('uploadBox').style.display=(m==='i2v')?'block':'none';
+  document.getElementById('camBox').style.display=(m==='rec')?'block':'none';
+  document.getElementById('promptBox').style.display=(m==='rec')?'none':'block';
+}
+function fill(txt){document.getElementById('prompt').value=txt;}
+
+async function startCam(){
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    document.getElementById('cam').srcObject=camStream;
+    document.getElementById('recBtn').disabled=false;
+  }catch{alert('Allow Camera Permission');}
+}
+function toggleRec(){
+  let b=document.getElementById('recBtn');
+  if(!isRec){
+    chunks=[];recorder=new MediaRecorder(camStream);
+    recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
