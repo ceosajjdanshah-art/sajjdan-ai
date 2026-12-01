@@ -1,11 +1,212 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>sajjdan.ai Test</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sajjdan.ai — AI Video & Image Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#060913;color:#fff;padding:15px}
+.top{max-width:950px;margin:0 auto 15px;display:flex;justify-content:space-between;align-items:center;background:#101626;padding:14px 20px;border-radius:14px;border:1px solid #26314d;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#38bdf8}
+.grid{max-width:950px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:#101626;padding:20px;border-radius:16px;border:1px solid #26314d}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:9px 12px;border:none;border-radius:8px;background:#1c253d;color:#cbd5e1;font-weight:bold;cursor:pointer;font-size:12px}
+.tab.active{background:#2563eb;color:#fff}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pbtn{background:#182036;border:1px solid #2e3b5c;color:#e2e8f0;padding:9px;border-radius:8px;font-size:12px;text-align:left;cursor:pointer}
+textarea,input,select{width:100%;padding:11px;margin-bottom:10px;border-radius:8px;border:1px solid #2e3b5c;background:#060913;color:#fff;font-size:14px}
+.go{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(90deg,#2563eb,#9333ea);color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
+video,img#outImg{width:100%;border-radius:10px;margin-top:10px;display:none;background:#000}
+.dl{display:none;width:100%;padding:12px;margin-top:10px;border:none;border-radius:8px;background:#10b981;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
-<body style="background:#0a0e1a;color:white;text-align:center;padding:50px;font-family:sans-serif;">
-  <h1 style="color:#38bdf8;">sajjdan.ai Live Hai!</h1>
-  <p>Yeh page 100% kaam kar raha hai.</p>
-  <button onclick="alert('Button bilkul sahi kaam kar raha hai!')" style="padding:15px 30px;font-size:16px;background:#2563eb;color:white;border:none;border-radius:8px;cursor:pointer;">Test Button Dabayein</button>
-</body>
-</html>
+<body>
+
+<div class="top">
+  <div class="logo">sajjdan.ai</div>
+  <div>
+    <select id="lang" onchange="changeLang(this.value)" style="width:auto;margin:0;padding:7px">
+      <option value="en">🌐 English</option>
+      <option value="ur">🇵🇰 اردو (Urdu)</option>
+      <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+      <option value="ar">🇸🇦 العربية (Arabic)</option>
+    </select>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="box">
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="setMode('dog',this)">🐶 AI Dog Video</button>
+      <button type="button" class="tab" onclick="setMode('t2v',this)">🎬 Text to Video</button>
+      <button type="button" class="tab" onclick="setMode('i2v',this)">🖼️ Photo to Video</button>
+      <button type="button" class="tab" onclick="setMode('t2i',this)">🎨 AI Image</button>
+      <button type="button" class="tab" onclick="setMode('rec',this)">🎥 Live Camera</button>
+    </div>
+
+    <div id="presetArea" class="presets">
+      <button type="button" class="pbtn" onclick="setTxt('Cute Puppy Driving Sports Car')">🐶 Dog Sports Car</button>
+      <button type="button" class="pbtn" onclick="setTxt('Superhero Puppy Flying in City')">🦸 Superhero Dog</button>
+      <button type="button" class="pbtn" onclick="setTxt('Futuristic Golden Sky City')">🚀 Sky City</button>
+      <button type="button" class="pbtn" onclick="setTxt('Cute Puppy Chef Cooking')">👨‍🍳 Puppy Chef</button>
+    </div>
+
+    <div id="fileArea" style="display:none">
+      <label style="font-size:13px;color:#38bdf8;display:block;margin-bottom:5px">Apni Photo Select Karein:</label>
+      <input type="file" id="photoFile" accept="image/*">
+    </div>
+
+    <div id="camArea" style="display:none">
+      <video id="cam" autoplay muted playsinline style="display:block;max-height:220px"></video>
+      <button type="button" class="go" style="background:#2563eb;margin-top:8px" onclick="startCam()">📷 Start Camera</button>
+      <button type="button" class="go" id="recBtn" style="background:#ef4444;margin-top:8px" onclick="toggleRec()" disabled>🔴 Record Video</button>
+    </div>
+
+    <div id="inputArea">
+      <textarea id="prompt" rows="3" placeholder="Write anything here (e.g. Cute puppy playing in snow)..."></textarea>
+      <input type="text" id="cap" placeholder="Optional Title on Video...">
+      <button type="button" class="go" id="genBtn" onclick="makeOutput()">✨ Generate Video / Image Now</button>
+    </div>
+  </div>
+
+  <div class="box" style="text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:360px">
+    <h3 id="status">sajjdan.ai Live Screen</h3>
+    <p id="sub" style="color:#94a3b8;font-size:13px;margin-top:6px">Template chunein ya likh kar button dabayein—3 second mein video ban jayegi!</p>
+    <img id="outImg" alt="Output Image">
+    <video id="outVid" controls loop playsinline></video>
+    <button type="button" class="dl" id="dlBtn" onclick="downloadNow()">⬇️ Download File</button>
+    <canvas id="cvs" width="800" height="450" style="display:none"></canvas>
+  </div>
+</div>
+
+<script>
+let mode='dog',dlUrl='',dlName='sajjdan_ai.webm',camStream,recorder,chunks=[],isRec=false;
+
+function changeLang(l){
+  const t={
+    en:{b:'✨ Generate Video / Image Now',s:'sajjdan.ai Live Screen'},
+    ur:{b:'✨ ابھی ویڈیو / تصویر بنائیں',s:'sajjdan.ai لائیو اسکرین'},
+    hi:{b:'✨ अभी वीडियो / इमेज बनाएं',s:'sajjdan.ai लाइव स्क्रीन'},
+    ar:{b:'✨ إنشاء فيديو / صورة الآن',s:'شاشة sajjdan.ai المباشرة'}
+  }[l];
+  document.getElementById('genBtn').innerText=t.b;
+  document.getElementById('status').innerText=t.s;
+}
+
+function setMode(m,btn){
+  mode=m;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('presetArea').style.display=(m==='dog'||m==='t2v')?'grid':'none';
+  document.getElementById('fileArea').style.display=(m==='i2v')?'block':'none';
+  document.getElementById('camArea').style.display=(m==='rec')?'block':'none';
+  document.getElementById('inputArea').style.display=(m==='rec')?'none':'block';
+}
+
+function setTxt(t){document.getElementById('prompt').value=t;}
+
+async function startCam(){
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    document.getElementById('cam').srcObject=camStream;
+    document.getElementById('recBtn').disabled=false;
+  }catch(e){alert('Allow Camera Permission');}
+}
+
+function toggleRec(){
+  let b=document.getElementById('recBtn');
+  if(!isRec){
+    chunks=[];recorder=new MediaRecorder(camStream);
+    recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+    recorder.onstop=()=>{
+      let url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+      showVideo(url,'sajjdan_camera.webm');
+    };
+    recorder.start();isRec=true;b.innerText='⏹️ Stop Recording';
+  }else{recorder.stop();isRec=false;b.innerText='🔴 Record Video';}
+}
+
+function makeOutput(){
+  let p=document.getElementById('prompt').value.trim()||'Cute Puppy Driving Sports Car';
+  let cap=document.getElementById('cap').value.trim()||p;
+  document.getElementById('outImg').style.display='none';
+  document.getElementById('outVid').style.display='none';
+  document.getElementById('dlBtn').style.display='none';
+  document.getElementById('sub').style.display='none';
+  document.getElementById('status').innerText='⏳ Rendering... (3 Seconds)';
+
+  if(mode==='i2v'){
+    let f=document.getElementById('photoFile').files.item(0);
+    if(!f){document.getElementById('status').innerText='Pehle Photo Select Karein!';return;}
+    let r=new FileReader();
+    r.onload=ev=>{
+      let img=new Image();
+      img.onload=()=>createVideo(img,cap,p);
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(f);
+    return;
+  }
+
+  if(mode==='t2i'){
+    createImage(p,cap);
+  }else{
+    createVideo(null,cap,p);
+  }
+}
+
+function createImage(p,cap){
+  let cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+  let isDog=p.toLowerCase().includes('dog')||p.toLowerCase().includes('puppy')||mode==='dog';
+  let g=ctx.createLinearGradient(0,0,800,450);
+  g.addColorStop(0,'#0f172a');g.addColorStop(0.5,'#4c1d95');g.addColorStop(1,'#db2777');
+  ctx.fillStyle=g;ctx.fillRect(0,0,800,450);
+  ctx.font='120px Arial';ctx.textAlign='center';
+  ctx.fillText(isDog?'🐶🕶️🏎️':'🚀🌌✨',400,230);
+  ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(0,360,800,90);
+  ctx.fillStyle='#fff';ctx.font='bold 24px Arial';ctx.fillText(cap,400,412);
+
+  let url=cvs.toDataURL('image/png');
+  document.getElementById('status').innerText='✅ Image Ready!';
+  let img=document.getElementById('outImg');
+  img.src=url;img.style.display='block';
+  dlUrl=url;dlName='sajjdan_image.png';
+  document.getElementById('dlBtn').style.display='block';
+}
+
+function createVideo(userImg,cap,p){
+  let cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+  let isDog=p.toLowerCase().includes('dog')||p.toLowerCase().includes('puppy')||mode==='dog';
+  let rec=new MediaRecorder(cvs.captureStream(25));
+  let arr=[];
+  rec.ondataavailable=e=>{if(e.data.size>0)arr.push(e.data);};
+  rec.onstop=()=>{
+    let url=URL.createObjectURL(new Blob(arr,{type:'video/webm'}));
+    showVideo(url,'sajjdan_video.webm');
+  };
+  rec.start();
+  let f=0,total=60;
+  function step(){
+    if(f>=total){rec.stop();return;}
+    let prog=f/total;
+    ctx.clearRect(0,0,800,450);
+    if(userImg){
+      let s=1+prog*0.2,w=800*s,h=450*s;
+      ctx.drawImage(userImg,(800-w)/2,(450-h)/2,w,h);
+    }else{
+      let g=ctx.createLinearGradient(0,0,800,450);
+      g.addColorStop(0,'#090d16');g.addColorStop(1,isDog?'#1d4ed8':'#6d28d9');
+      ctx.fillStyle=g;ctx.fillRect(0,0,800,450);
+      for(let i=0;i<20;i++){
+        ctx.fillStyle='#38bdf8';
+        ctx.beginPath();ctx.arc((800-((i*70+prog*600)%800)),(i*35)%340,3,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle='#1e293b';ctx.fillRect(0,310,800,50);
+      let x=120+prog*520,y=285+Math.sin(prog*20)*10;
+      ctx.font='95px Arial';ctx.textAlign='center';
+      ctx.fillText(isDog?'🐶🏎️':'🚀✨',x,y);
+    }
+    ctx.fillStyle='rgba(0,0,0,0.65)';ctx.fillRect(0,375,800,75);
